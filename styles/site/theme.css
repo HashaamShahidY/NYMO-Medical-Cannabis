@@ -1,6 +1,6 @@
 /* NYMO Medical Cannabis theme tokens. Only this file changes between NYMO specialist sites. */
 :root{
-  --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font:var(--font-atkinson),"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif; /* next/font self-hosts Atkinson Hyperlegible Next */
 
   --navy:#17324D;          /* headings, footer, dark bands */
   --navy-deep:#0E2236;     /* hero / footer depth */

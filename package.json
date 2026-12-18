@@ -1,12 +1,25 @@
 {
   "name": "nymo-medical-cannabis",
   "private": true,
-  "description": "Marketing site for cannabis.nymoclinic.co.uk, built on the shared NYMO design system",
+  "description": "Marketing site for cannabis.nymoclinic.co.uk, built in Next.js on the shared NYMO design system",
   "scripts": {
-    "build": "node sites/cannabis/build.mjs",
-    "preview": "python -m http.server 8731 --directory sites/cannabis/dist"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.9"
   }
 }

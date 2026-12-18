@@ -7,21 +7,37 @@ below. Only the theme tokens, menus, copy and screens change per site.
 
 ## How it is organised in this repo
 
+Every NYMO site is a Next.js app (App Router, TypeScript), statically generated and deployed
+from GitHub to Vercel.
+
 ```
-core/nymo-core.css     component library (reads tokens only, never hard-coded brand colours)
-core/nymo-premium.css  premium layer on top of core: dark glass header, ink surfaces with glow
-                       pools / grid / grain, gradient headline words (<em>), glass cards on dark,
-                       3D stages, floating chips, pointer tilt + spotlight
-core/nymo-core.js      shared behaviour: header, mega menu, mobile drawer, reveals, accordions,
-                       steppers, network canvas, 3D globe, tilt/spotlight, parallax orbs,
-                       cookie consent, tracking, form validation
-sites/<site>/theme.css token values for that site
-sites/<site>/site.js   that site's interactive product screens
-sites/<site>/build.mjs page templates + content -> sites/<site>/dist/
+styles/core/nymo-core.css     component library (reads tokens only, never hard-coded brand colours)
+styles/core/nymo-premium.css  premium layer on top of core: dark glass header, ink surfaces with glow
+                              pools / grid / grain, gradient headline words (<em>), glass cards on dark,
+                              3D stages, floating chips, pointer tilt + spotlight
+lib/core/behaviour.js         shared behaviour: header, mega menu, mobile drawer, reveals, accordions,
+                              steppers, network canvas, 3D globe, tilt/spotlight, parallax orbs,
+                              cookie consent, tracking, form validation
+components/core/              shared React components: Chrome (header, drawer, footer, cookie banner),
+                              Sections (section heads, cards, Stage, Ticker, Globe, Stepper, FAQ, CTA band,
+                              page heroes, JSON-LD), Icon, A (link), UtilityPage, NymoBehaviour
+styles/site/theme.css         token values for that site
+lib/site/content.ts           that site's menus, copy and page data (typed)
+lib/site/behaviour.js         that site's interactive product screens
+components/site/Mocks.tsx     markup for those screens
+app/                          routes: home, [slug] (product pages), pricing, book-a-demo, legal pages,
+                              not-found, sitemap.ts, robots.ts
 ```
 
-To start a new NYMO site: copy `sites/cannabis/`, change `theme.css`, the menu and page data in
-`content.mjs`, and the mock screens in `site.js`.
+Behaviour stays framework-free: `<NymoBehaviour/>` (in the root layout) calls `initCore(signal)` and
+`initSite(signal)` on every page view, and aborts the previous run on a route change, so listeners,
+observers and animation loops never pile up. Components only render markup with the `data-*` hooks
+below. Links to `/book-a-demo/` stay plain `<a>` (the attribution script adds `?intent&from&btn` on
+click); other internal links use `next/link` through `<A>`.
+
+To start a new NYMO site: copy this repo, change `styles/site/theme.css`, the menu and page data in
+`lib/site/content.ts`, the screens in `components/site/Mocks.tsx` + `lib/site/behaviour.js`, and the
+page copy in `app/`.
 
 Premium / 3D building blocks (markup hooks):
 

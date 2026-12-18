@@ -2,6 +2,19 @@
 // Copy on the homepage is from the handover brief. Inner pages reuse that copy
 // until their own copy arrives (brief: "Copy for the other 14 pages follows separately").
 
+import type { IconName } from "@/components/core/icons";
+
+export type Card = { icon: IconName; t: string; p: string; l: [string, string] };
+export type NavItem = [label: string, href: string, desc: string];
+export type NavGroup = { id: string; label: string; promo: { title: string; text: string; href: string; cta: string }; items: NavItem[] };
+export type MockName = "rx" | "hub" | "mdt" | "repeats" | "cd" | "portal" | "brand" | "ai" | "gp" | "security";
+export type InnerPage = {
+  slug: string; group: string | null; h1: string; title: string; meta: string; lead: string;
+  mock: MockName; step: number;
+  section: { h2: string; p: string[]; ticks?: string[]; callout?: string };
+  features: number[]; related: string[]; faqs: number[];
+};
+
 export const SITE = {
   name: "NYMO Medical Cannabis",
   origin: "https://cannabis.nymoclinic.co.uk",
@@ -15,7 +28,7 @@ export const SITE = {
   notice: "NYMO provides software to healthcare organisations. We do not prescribe, supply or give advice about medicines. If you are a patient, please contact your clinic or GP.",
 };
 
-export const SUITE = [
+export const SUITE: [string, string][] = [
   ["NYMO Clinic", "https://www.nymoclinic.co.uk/"],
   ["NYMO Rx", "https://www.nymorx.com/"],
   ["NYMO PMR", "https://www.nymopmr.co.uk/"],
@@ -23,10 +36,10 @@ export const SUITE = [
   ["NYMO Care", "https://www.nymocare.co.uk/"],
 ];
 
-export const ASSURANCE = ["Cyber Essentials", "DSP Toolkit", "DTAC", "DCB0129", "Independently penetration tested"];
+export const ASSURANCE: string[] = ["Cyber Essentials", "DSP Toolkit", "DTAC", "DCB0129", "Independently penetration tested"];
 
 // Header menu, in the order the brief sets (follows the patient's route)
-export const NAV = [
+export const NAV: NavGroup[] = [
   {
     id: "clinic", label: "Clinic",
     promo: { title: "Clinic and pharmacy, working from the same information", text: "Follow a prescription from decision to delivery.", href: "/clinic-management-software/", cta: "See the clinic platform" },
@@ -57,10 +70,10 @@ export const NAV = [
     ],
   },
 ];
-export const NAV_LINKS = [["Security", "/security-compliance-integrations/"], ["Pricing", "/pricing/"]];
+export const NAV_LINKS: [string, string][] = [["Security", "/security-compliance-integrations/"], ["Pricing", "/pricing/"]];
 
 // Homepage FAQs (brief section 14). Inner pages pick from these by index.
-export const FAQS = [
+export const FAQS: [question: string, answerHtml: string][] = [
   ["What is NYMO Medical Cannabis?", "It is connected software for UK medical cannabis clinics, specialist prescribers and pharmacies. It covers onboarding, GP records, MDT review, prescribing, dispensing and follow-up."],
   ["Does NYMO prescribe or supply medical cannabis?", "No. NYMO is a software company. Our customers are responsible for clinical decisions, prescribing and supply."],
   ["Who can prescribe cannabis-based medicines in the UK?", "For unlicensed products, the decision rests with a doctor on the GMC Specialist Register. Your organisation confirms who has prescribing access in NYMO."],
@@ -74,7 +87,7 @@ export const FAQS = [
 ];
 
 // Clinic workflow (brief section 5)
-export const WORKFLOW = [
+export const WORKFLOW: [title: string, text: string, who: string][] = [
   ["Register", "Patients complete their details, health forms and consent online.", "Patient"],
   ["Gather records", "Your team collects GP history and checks what is missing.", "Clinic team"],
   ["Consult", "The specialist meets the patient in person or by video.", "Specialist"],
@@ -85,7 +98,7 @@ export const WORKFLOW = [
 ];
 
 // Platform features (brief section 6)
-export const FEATURES = [
+export const FEATURES: Card[] = [
   { icon: "form", t: "Online onboarding", p: "Collect registration details, health questionnaires and consent before the first appointment.", l: ["Patient onboarding", "/patient-onboarding/"] },
   { icon: "folder", t: "GP records", p: "Add relevant GP history to the patient record, so the specialist can review it in advance.", l: ["GP records", "/gp-records/"] },
   { icon: "video", t: "Appointments and video", p: "Book clinics, send reminders and hold remote consultations.", l: ["Clinic management", "/clinic-management-software/"] },
@@ -95,7 +108,7 @@ export const FEATURES = [
 ];
 
 // Who we support (brief section 4)
-export const AUDIENCES = [
+export const AUDIENCES: Card[] = [
   { icon: "clinic", t: "Medical cannabis clinics", p: "Run onboarding, consultations, reviews and repeat requests from one place.", l: ["Clinic management", "/clinic-management-software/"] },
   { icon: "user", t: "Specialist prescribers", p: "See the history, evidence and MDT decision before you prescribe.", l: ["Prescribing software", "/prescribing-software/"] },
   { icon: "pharmacy", t: "Dispensing pharmacies", p: "Manage prescriptions, stock, batches and controlled drug records together.", l: ["Dispensing and inventory", "/dispensing-inventory/"] },
@@ -103,14 +116,14 @@ export const AUDIENCES = [
 ];
 
 // Security and governance (brief section 12)
-export const SECURITY = [
+export const SECURITY: { icon: IconName; t: string; p: string }[] = [
   { icon: "key", t: "Prescriber controls", p: "Prescribing access is limited to approved prescribers in your organisation." },
   { icon: "history", t: "Clear audit trail", p: "See who created, changed or approved a prescription or record, and when." },
   { icon: "server", t: "UK data hosting", p: "Patient data is held in secure UK cloud infrastructure and handled in line with UK GDPR." },
   { icon: "pulse", t: "Clinical safety", p: "DCB0129 clinical safety documentation, with support for your own DCB0160 duties." },
 ];
 
-export const TRUST = [
+export const TRUST: { icon: IconName; t: string; s: string }[] = [
   { icon: "shield", t: "Cyber Essentials", s: "Certified cyber security" },
   { icon: "lock", t: "DSP Toolkit", s: "Data security and protection" },
   { icon: "clipboard", t: "DTAC", s: "Digital technology assessment" },
@@ -118,16 +131,16 @@ export const TRUST = [
   { icon: "search", t: "Penetration tested", s: "Independently tested" },
 ];
 
-export const PRODUCTS = [
+export const PRODUCTS: [name: string, text: string, badge: string, core: boolean][] = [
   ["NYMO Clinic", "Booking, records and day-to-day clinic management.", "Cl", true],
   ["NYMO Rx", "Electronic private prescribing.", "Rx", true],
   ["NYMO PMR", "Pharmacy, dispensing and stock management.", "PMR", true],
   ["NYMO Smart AI", "Notes and letters drafted for clinician approval.", "AI", false],
   ["NYMO Pay", "Payments for appointments and prescriptions.", "Pay", false],
 ];
-export const INTEGRATIONS = ["Google Calendar", "Outlook", "Zoom", "WhatsApp Business", "Stripe", "Xero", "QuickBooks"];
+export const INTEGRATIONS: string[] = ["Google Calendar", "Outlook", "Zoom", "WhatsApp Business", "Stripe", "Xero", "QuickBooks"];
 
-export const IMPLEMENTATION = [
+export const IMPLEMENTATION: [string, string][] = [
   ["Plan", "We map how your clinic, prescribers and pharmacy work together."],
   ["Configure", "We set up your forms, review rules, templates and user roles."],
   ["Move and train", "We help import your existing data and train each team."],
@@ -137,7 +150,7 @@ export const IMPLEMENTATION = [
 /* Inner pages. Built from the shared parts: short hero, the matching
    interactive screen, workflow, feature cards, related pages, FAQs, CTA.
    `step` = which workflow step to open first. `mock` = which screen. */
-export const INNER = [
+export const INNER: InnerPage[] = [
   {
     slug: "/clinic-management-software/", group: "Clinic", h1: "Medical cannabis clinic management software",
     title: "Medical Cannabis Clinic Management Software | NYMO",
@@ -248,8 +261,8 @@ export const INNER = [
   },
 ];
 
-export const ALL_PAGES = [
-  ["/", "Homepage"], ...INNER.map((p) => [p.slug, p.h1]),
+export const ALL_PAGES: [path: string, name: string][] = [
+  ["/", "Homepage"], ...INNER.map((p): [string, string] => [p.slug, p.h1]),
   ["/pricing/", "Pricing"], ["/book-a-demo/", "Book a demo"],
   ["/privacy-policy/", "Privacy policy"], ["/cookie-policy/", "Cookie policy"], ["/terms/", "Terms"], ["/accessibility/", "Accessibility"],
 ];

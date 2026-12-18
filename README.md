@@ -1,26 +1,34 @@
 # NYMO Medical Cannabis website
 
-Marketing site for `cannabis.nymoclinic.co.uk`, built on the shared NYMO design system
-(see [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)).
+Marketing site for `cannabis.nymoclinic.co.uk`, built in **Next.js** (App Router, TypeScript)
+on the shared NYMO design system (see [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)).
 
 ```
-core/            shared component library, premium layer, behaviour and icons
-sites/cannabis/  theme, content, product screens and the page builder
+app/              routes: home, product pages ([slug]), pricing, book-a-demo, legal, 404, sitemap, robots
+components/core/  shared NYMO components (header, footer, sections, icons, behaviour runner)
+components/site/  this site's interactive product screens
+lib/core/         shared behaviour (plain JS, re-initialised on each page view)
+lib/site/         content and page data, site-specific behaviour, metadata helper
+styles/           theme tokens, core library, premium layer, site styles
+public/           logo
 ```
 
-## Build and preview
+## Develop
 
-No dependencies: Node 18+ only.
+Node 20.9 or newer.
 
 ```
-npm run build      # writes sites/cannabis/dist/
-npm run preview    # serves it at http://localhost:8731 (needs Python)
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (every page is prerendered as static HTML)
+npm run start      # serve the production build
 ```
 
 ## Deploying on Vercel
 
-`vercel.json` sets everything: build command `node sites/cannabis/build.mjs`, output directory
-`sites/cannabis/dist`, no install step. Import the repository in Vercel and keep the defaults.
+Import the repository in Vercel: it detects Next.js, so keep the default settings. Every push
+to `main` deploys.
 
-Copies served on `*.vercel.app` send `X-Robots-Tag: noindex` so the staging site is not indexed;
-the real domain is unaffected.
+Copies served on `*.vercel.app` send `X-Robots-Tag: noindex` (set in `next.config.ts`) so the
+staging site is not indexed; the real domain is unaffected. `/thank-you/` is always noindex and is
+left out of the sitemap.

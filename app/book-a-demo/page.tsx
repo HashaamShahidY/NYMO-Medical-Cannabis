@@ -1,0 +1,61 @@
+import { A } from "@/components/core/A";
+import { Icon } from "@/components/core/Icon";
+import { FaqBlock, Net, Orbs, Page, crumbSchema, faqSchema } from "@/components/core/Sections";
+import { SITE } from "@/lib/site/content";
+import { pageMeta } from "@/lib/site/meta";
+
+export const metadata = pageMeta({
+  path: "/book-a-demo/",
+  title: "Book a Demo | NYMO Medical Cannabis",
+  description: "Book a demo of NYMO's connected software for medical cannabis clinics, prescribers and pharmacies. Call 0330 088 7169 or send your details.",
+});
+
+const FAQ_IDX = [1, 9, 0];
+
+type FieldProps = { id: string; label: string; type: string; ac: string; ph: string; inputMode?: "tel" };
+function Field({ id, label, type, ac, ph, inputMode }: FieldProps) {
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <input id={id} name={id} type={type} autoComplete={ac} required aria-describedby={`${id}-err`} placeholder={ph} inputMode={inputMode} />
+      <p className="err" id={`${id}-err`}><Icon name="alert" className="inl" /><span></span></p>
+    </div>
+  );
+}
+
+export default function BookDemo() {
+  return (
+    <Page path="/book-a-demo/" demoPage schema={[crumbSchema("/book-a-demo/", "Book a demo"), faqSchema(FAQ_IDX)]}>
+      <section className="phero demo on-dark" aria-labelledby="h1"><Net density=".4" /><Orbs /><div className="wrap">
+        <div className="phero-copy">
+          <nav aria-label="Breadcrumb"><ol className="crumbs"><li><A href="/">Home</A></li><li aria-current="page">Book a demo</li></ol></nav>
+          <h1 id="h1" className="rise">See your clinic and pharmacy <em>working on NYMO</em></h1>
+          <p className="lead rise r2">Show us how your service runs today. We will walk through onboarding, MDT review, prescribing and dispensing in NYMO.</p>
+          <ul className="tick-chips rise r3">{["Tailored to your service", "Clinic, pharmacy or both", "Made-up patient data only", "UK-based team"].map((t) => <li key={t}><Icon name="check" />{t}</li>)}</ul>
+          <ol className="next-steps rise r3">
+            <li><span><b>Send your details</b>Four fields, nothing else needed.</span></li>
+            <li><span><b>We call you</b>A member of our UK team calls to find a time that suits you.</span></li>
+            <li><span><b>Your demo</b>We show the parts that matter to your clinic, prescribers or pharmacy.</span></li>
+          </ol>
+          <div className="call-box rise r4"><span className="ic"><Icon name="phone" /></span><div><small>Prefer to talk now?</small><a href={`tel:${SITE.tel}`} data-loc="demo-page">{SITE.phone}</a></div></div>
+        </div>
+        <div className="form-card rise r2">
+          <h2 data-intent-text='{"demo":"Book a demo","quote":"Request a quote","speak":"Speak to our team"}'>Book a demo</h2>
+          <p className="form-warn" role="note"><Icon name="alert" />For healthcare organisations only. We cannot arrange prescriptions.</p>
+          {/* data-endpoint: set to the CRM/form endpoint once NYMO confirms it; empty = go straight to /thank-you/ */}
+          <form data-demo-form="" noValidate data-endpoint="">
+            <div className="err-summary" tabIndex={-1} role="alert"><b>There is a problem</b><ul></ul></div>
+            <Field id="name" label="Full name" type="text" ac="name" ph="Dr Alex Morgan" />
+            <Field id="business" label="Business name" type="text" ac="organization" ph="Harbourside Clinic" />
+            <Field id="phone" label="Telephone number" type="tel" ac="tel" ph="07700 900123" inputMode="tel" />
+            <Field id="email" label="Email address" type="email" ac="email" ph="alex@yourclinic.co.uk" />
+            {["website", "source_page", "source_button", "intent", "campaign", "package"].map((n) => <input key={n} type="hidden" name={n} />)}
+            <div className="form-foot"><button type="submit" className="btn btn-primary"><span>Send my details</span><Icon name="arrow" /></button>
+              <p className="privacy-note"><Icon name="lock" /><span>We only use your details to contact you about NYMO. See our <A href="/privacy-policy/">privacy policy</A>.</span></p></div>
+          </form>
+        </div>
+      </div></section>
+      <FaqBlock idx={FAQ_IDX} h2="Before you book" />
+    </Page>
+  );
+}

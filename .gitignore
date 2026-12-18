@@ -1,9 +1,13 @@
-# build output (Vercel builds it from source)
-sites/*/dist/
+# dependencies and build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
 
 # local tooling
 .claude/
 .vercel/
-node_modules/
+.env*.local
 .DS_Store
 Thumbs.db
