@@ -40,7 +40,6 @@ export default function Home() {
             <Stage rx={3} ry={-7} max={3}><RxDemo onDark stacked /></Stage>
             <div className="chip3d c1" aria-hidden="true"><span className="ic"><Icon name="history" /></span><span>Audit trail<small>Every change recorded</small></span></div>
             <div className="chip3d c2" aria-hidden="true"><span className="ic"><Icon name="server" /></span><span>UK data hosting<small>Handled under UK GDPR</small></span></div>
-            <span className="globe-hint" aria-hidden="true">Move or tap the network</span>
           </div>
         </div>
         <Ticker />

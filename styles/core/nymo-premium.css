@@ -165,8 +165,6 @@ h2 em{font-style:normal;color:var(--primary)}
 .hero .chip3d.c1{right:-8px;bottom:70px}
 .hero .chip3d.c2{left:-28px;bottom:-4px}
 .hero .net{opacity:.45}
-.globe-hint{position:absolute;right:0;bottom:-6px;z-index:3;font-size:12.5px;color:rgba(255,255,255,.6);display:inline-flex;gap:8px;align-items:center}
-.globe-hint::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--on-dark);box-shadow:0 0 0 4px rgba(127,211,203,.2)}
 
 /* inner hero with globe */
 .phero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;min-height:420px}
@@ -252,7 +250,7 @@ h2 em{font-style:normal;color:var(--primary)}
   .stepper.wave button{flex-direction:row;text-align:left;gap:16px;padding:8px 0}
 }
 @media (max-width:760px){
-  .chip3d,.globe-hint{display:none}
+  .chip3d{display:none}
   .hdr .hdr-phone{min-height:44px;padding:0 16px;border-radius:var(--radius-btn);background:#fff;color:var(--ink);font-size:15px}
   .hdr .hdr-phone svg{color:var(--primary)}
   .hdr-phone .hp-num{display:none}
