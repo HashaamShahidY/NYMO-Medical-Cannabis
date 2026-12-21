@@ -42,8 +42,10 @@ export default function BookDemo() {
         <div className="form-card rise r2">
           <h2 data-intent-text='{"demo":"Book a demo","quote":"Request a quote","speak":"Speak to our team"}'>Book a demo</h2>
           <p className="form-warn" role="note"><Icon name="alert" />For healthcare organisations only. We cannot arrange prescriptions.</p>
-          {/* data-endpoint: set to the CRM/form endpoint once NYMO confirms it; empty = go straight to /thank-you/ */}
-          <form data-demo-form="" noValidate data-endpoint="">
+          {/* data-endpoint: set to the CRM/form endpoint once NYMO confirms it; empty = go straight to /thank-you/.
+              The WordPress theme build sets it to the theme's own endpoint, which emails each enquiry. */}
+          {/* method="post": if the script never loads, details must not end up in the page address */}
+          <form data-demo-form="" noValidate data-endpoint={process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? ""} method="post" action="/thank-you/">
             <div className="err-summary" tabIndex={-1} role="alert"><b>There is a problem</b><ul></ul></div>
             <Field id="name" label="Full name" type="text" ac="name" ph="Dr Alex Morgan" />
             <Field id="business" label="Business name" type="text" ac="organization" ph="Harbourside Clinic" />

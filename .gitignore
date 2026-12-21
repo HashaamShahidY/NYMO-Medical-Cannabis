@@ -1,7 +1,9 @@
 # dependencies and build output
 node_modules/
 .next/
+.next-wp/
 out/
+dist/
 next-env.d.ts
 *.tsbuildinfo
 
