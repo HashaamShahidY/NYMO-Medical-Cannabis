@@ -200,12 +200,24 @@ export const SecurityBlocks = () => (
   </div>
 );
 
+export const IntegrationLogos = () => (
+  <div className="logos reveal">
+    <span id="works-with">Works with</span>
+    <ul aria-labelledby="works-with">
+      {INTEGRATIONS.map(([name, logo]) => (
+        // The name is written beside the logo, so the image itself needs no description
+        <li key={logo}><img src={`${process.env.NEXT_PUBLIC_ASSET_BASE ?? ""}/integrations/${logo}.svg`} alt="" width={30} height={30} loading="lazy" decoding="async" />{name}</li>
+      ))}
+    </ul>
+  </div>
+);
+
 export const ProductsBlock = () => (
   <>
     <div className="prod-grid">
       {PRODUCTS.map((p, i) => <div key={p[0]} className={`tile reveal${p[3] ? " main" : ""}`} style={vars({ "--d": i })}><span className="badge" aria-hidden="true">{p[2]}</span><b>{p[0]}</b><p>{p[1]}</p></div>)}
     </div>
-    <div className="logos reveal" aria-label="Works with"><span>Works with</span>{INTEGRATIONS.map((x) => <b key={x}>{x}</b>)}</div>
+    <IntegrationLogos />
   </>
 );
 

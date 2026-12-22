@@ -23,6 +23,9 @@ export const SITE = {
   email: "", // to be confirmed by NYMO
   login: "https://app.nymoclinic.co.uk/login", // existing NYMO login: brief says URL to be confirmed
   company: "Nymo Health Ltd",
+  // Companies House record; the address is also on NYMO's own Neuro policy pages
+  companyNo: "16492528",
+  address: "The Exchange, 26 Haslucks Green Road, Shirley, B90 2EL",
   year: 2026,
   strap: "Connected software for medical cannabis clinics, prescribers and pharmacies.",
   notice: "NYMO provides software to healthcare organisations. We do not prescribe, supply or give advice about medicines. If you are a patient, please contact your clinic or GP.",
@@ -138,7 +141,11 @@ export const PRODUCTS: [name: string, text: string, badge: string, core: boolean
   ["NYMO Smart AI", "Notes and letters drafted for clinician approval.", "AI", false],
   ["NYMO Pay", "Payments for appointments and prescriptions.", "Pay", false],
 ];
-export const INTEGRATIONS: string[] = ["Google Calendar", "Outlook", "Zoom", "WhatsApp Business", "Stripe", "Xero", "QuickBooks"];
+// Name and logo (public/integrations/<logo>.svg, see CREDITS.md there)
+export const INTEGRATIONS: [name: string, logo: string][] = [
+  ["Google Calendar", "google-calendar"], ["Outlook", "outlook"], ["Zoom", "zoom"], ["WhatsApp Business", "whatsapp"],
+  ["Stripe", "stripe"], ["Xero", "xero"], ["QuickBooks", "quickbooks"],
+];
 
 export const IMPLEMENTATION: [string, string][] = [
   ["Plan", "We map how your clinic, prescribers and pharmacy work together."],
@@ -264,5 +271,5 @@ export const INNER: InnerPage[] = [
 export const ALL_PAGES: [path: string, name: string][] = [
   ["/", "Homepage"], ...INNER.map((p): [string, string] => [p.slug, p.h1]),
   ["/pricing/", "Pricing"], ["/book-a-demo/", "Book a demo"],
-  ["/privacy-policy/", "Privacy policy"], ["/cookie-policy/", "Cookie policy"], ["/terms/", "Terms"], ["/accessibility/", "Accessibility"],
+  ["/privacy-policy/", "Privacy policy"], ["/cookie-policy/", "Cookie policy"], ["/terms/", "Terms and conditions"], ["/accessibility/", "Accessibility"],
 ];
