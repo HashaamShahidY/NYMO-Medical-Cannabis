@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site/content";
 import { pageMeta } from "@/lib/site/meta";
 
 const intro = "We want everyone to be able to use this website.";
-export const metadata = pageMeta({ path: "/accessibility/", title: "Accessibility | NYMO Medical Cannabis", description: intro });
+export const metadata = pageMeta({ path: "/accessibility/", title: "Accessibility | NYMO Medical Cannabis", description: "How the NYMO Medical Cannabis website meets the WCAG 2.2 AA accessibility standard, and how to tell us if something does not work for you." });
 
 export default function Accessibility() {
   return (

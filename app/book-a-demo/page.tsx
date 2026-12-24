@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/site/meta";
 export const metadata = pageMeta({
   path: "/book-a-demo/",
   title: "Book a Demo | NYMO Medical Cannabis",
-  description: "Book a demo of NYMO's connected software for medical cannabis clinics, prescribers and pharmacies. Call 0330 088 7169 or send your details.",
+  description: "Book a demo of NYMO, connected software for medical cannabis clinics, prescribers and pharmacies. Call 0330 088 7169.",
 });
 
 const FAQ_IDX = [1, 9, 0];

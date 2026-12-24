@@ -4,8 +4,8 @@ import { pageMeta } from "@/lib/site/meta";
 
 export const metadata = pageMeta({
   path: "/pricing/",
-  title: "Pricing | NYMO Medical Cannabis",
-  description: "Plans for medical cannabis clinics, pharmacies and combined services. Build your setup and request a quote from NYMO's UK team.",
+  title: "Medical Cannabis Software Pricing | NYMO",
+  description: "Medical cannabis software pricing for clinics, pharmacies and combined services. Build your setup and request a quote from our UK team.",
 });
 
 const PLANS: [string, string, string[]][] = [
@@ -20,7 +20,7 @@ const FAQ_IDX = [9, 3, 4, 7];
 export default function Pricing() {
   return (
     <Page path="/pricing/" schema={[crumbSchema("/pricing/", "Pricing"), faqSchema(FAQ_IDX)]}>
-      <PageHero h1="Pricing for clinics, pharmacies and combined services" lead="The price depends on whether you need clinic software, pharmacy software or both, and on the size of your team. Build your setup below and we will send a quote.">
+      <PageHero h1="Pricing for clinics, pharmacies and combined services" lead="Medical cannabis software pricing depends on whether you need clinic software, pharmacy software or both, and on the size of your team. Build your setup below and we will send a quote.">
         <div className="btn-row rise r3"><a className="btn btn-primary" href="/book-a-demo/" data-intent="quote">Request a Quote<Icon name="arrow" /></a><a className="btn btn-ghost" href="/book-a-demo/">Book a Demo</a></div>
       </PageHero>
 

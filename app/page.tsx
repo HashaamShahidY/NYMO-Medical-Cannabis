@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/site/meta";
 export const metadata = pageMeta({
   path: "/",
   title: "Medical Cannabis Clinic Software UK | NYMO Medical Cannabis",
-  description: "Connected software for UK medical cannabis clinics, prescribers and pharmacies. Manage onboarding, GP records, MDT review, prescribing and dispensing.",
+  description: "Medical cannabis clinic software for UK clinics, prescribers and pharmacies: onboarding, GP records, MDT, prescribing, dispensing.",
 });
 
 const faqIdx = FAQS.map((_, i) => i);

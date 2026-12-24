@@ -18,6 +18,13 @@ WordPress posts, pages and page builders are not shown on the front end. wp-admi
 Each request is emailed and also kept under Enquiries in wp-admin. If emails do not arrive,
 check the hosting's email settings or install an SMTP plugin; the enquiries are still saved.
 
+== Search settings (Yoast SEO) ==
+
+Install and activate Yoast SEO, then press "Set up Yoast for this site" on the notice in wp-admin.
+Every page then has an entry under Pages with its Google title, description and keyphrase filled in.
+Change them in the Yoast SEO box there. The text of these entries is only a copy for Yoast to check:
+changing it does not change the website. The sitemap is /sitemap_index.xml.
+
 == Sales sheet ==
 
 Each request is also sent to the sales sheet through a webhook (Settings > General > Sales sheet

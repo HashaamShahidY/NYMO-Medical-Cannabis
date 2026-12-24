@@ -2,6 +2,7 @@
 node_modules/
 .next/
 .next-wp/
+.next-wp-seo/
 out/
 dist/
 next-env.d.ts

@@ -1,6 +1,6 @@
 # NYMO Medical Cannabis website
 
-Marketing site for `cannabis.nymoclinic.co.uk`, built in **Next.js** (App Router, TypeScript)
+Marketing site for `www.nymocannabis.co.uk`, built in **Next.js** (App Router, TypeScript)
 on the shared NYMO design system (see [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md)).
 
 ```
@@ -58,7 +58,7 @@ The same site can be installed on a WordPress site as a theme (an exact copy; pa
 changed here, not in WordPress):
 
 ```
-npm run build:wp -- --origin=https://cannabis.nymoclinic.co.uk
+npm run build:wp -- --origin=https://www.nymocannabis.co.uk
 ```
 
 This writes `dist/nymo-medical-cannabis-theme.zip`. In wp-admin: Appearance > Themes > Add New
@@ -66,6 +66,14 @@ Theme > Upload Theme, then Activate; Settings > Permalinks: Post name. Book a De
 emailed (Settings > General sets the address) and kept under Enquiries. The theme's PHP is in
 `wordpress/theme/`; see its `readme.txt`. WordPress must sit at the root of the domain, and the
 theme folder must stay named `nymo-medical-cannabis`.
+
+### Search settings (Yoast SEO)
+
+The pages are ready-made, so Yoast SEO only works through the theme (`wordpress/theme/seo.php`). With
+Yoast active, press "Set up Yoast for this site" in wp-admin: every page gets an entry under Pages with
+its title, description and keyphrase. The starting wording comes from `lib/site/meta.ts` calls and
+`wordpress/keyphrases.json`. When a new theme brings new wording, wp-admin offers "Update the search
+wording"; settings changed by hand in Yoast are kept.
 
 ## Deploying on Vercel
 

@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site/content";
 import { pageMeta } from "@/lib/site/meta";
 
 const intro = "The terms that apply when you use this website.";
-export const metadata = pageMeta({ path: "/terms/", title: "Terms and conditions | NYMO Medical Cannabis", description: "The terms and conditions for using the NYMO Medical Cannabis website, from Nymo Health Ltd, maker of software for clinics, prescribers and pharmacies." });
+export const metadata = pageMeta({ path: "/terms/", title: "Terms and conditions | NYMO Medical Cannabis", description: "The terms and conditions for using the NYMO Medical Cannabis website, run by Nymo Health Ltd, a software company for clinics and pharmacies." });
 
 const SECTIONS: LegalSection[] = [
   { id: "about-us", h: "About us", body: <>

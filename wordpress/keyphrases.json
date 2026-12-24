@@ -1,0 +1,17 @@
+{
+  "/": "medical cannabis clinic software",
+  "/clinic-management-software/": "medical cannabis clinic management software",
+  "/prescribing-software/": "medical cannabis prescribing software",
+  "/patient-onboarding/": "patient onboarding software",
+  "/gp-records/": "GP records",
+  "/mdt-management/": "MDT management software",
+  "/repeat-prescribing-monitoring/": "repeat prescribing and monitoring",
+  "/pharmacy-integration/": "pharmacy integration",
+  "/dispensing-inventory/": "pharmacy dispensing and inventory",
+  "/patient-portal/": "patient portal",
+  "/white-label-clinic-platform/": "white-label clinic platform",
+  "/ai-clinical-documentation/": "AI clinical documentation",
+  "/security-compliance-integrations/": "security, compliance and integrations",
+  "/pricing/": "medical cannabis software pricing",
+  "/book-a-demo/": "book a demo"
+}
